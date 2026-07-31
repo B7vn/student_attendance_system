@@ -6,8 +6,8 @@ import javafx.application.Application;
 public class Launcher {
     public static void main(String[] args) {
         //Application.launch(HelloApplication.class, args);
-        DBAccess dbAccess = new DBAccess();
-        if(dbAccess.isConnected()){
+        //DBAccess dbAccess = new DBAccess();
+        if(DBAccess.getInstance().isConnected()){
             System.out.println("Connection Successful");
         }else{
             System.out.println("Connection Failed");
