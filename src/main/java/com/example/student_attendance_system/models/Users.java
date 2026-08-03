@@ -1,9 +1,9 @@
 package com.example.student_attendance_system.models;
 
 public class Users {
-    private int id;
-    private String username, email, phone, password, role;
-    private boolean status;
+    protected int id;
+    protected String username, email, phone, password, role;
+    protected boolean status;
 
     public Users() {
     }
