@@ -2,10 +2,8 @@ package com.example.student_attendance_system.repos;
 
 import com.example.student_attendance_system.utilis.DBAccess;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
 
 public class AttendanceRepo {
     private final Connection connection;
@@ -26,9 +24,10 @@ public class AttendanceRepo {
 
             try(ResultSet rs = ps.executeQuery()){
                 if (rs.next()) {
-                    System.out.println("Match found! Retrieving data...");
+                    System.out.print("Match found! Retrieving data...");
 
                     username = rs.getString("username");
+
                     index = rs.getString("indexNumber");
                     email = rs.getString("email");
                     return true;
@@ -44,21 +43,51 @@ public class AttendanceRepo {
 
     }
 
-    public void ConfirmStudentAttendance(String week){
+    public void ConfirmStudentAttendance(String week, String attendance){
         String weekId = week.toLowerCase();
         String query = "INSERT INTO attendance1(indexNumber,"+ weekId+") VALUES (?,?)";
         try(PreparedStatement ps = connection.prepareStatement(query)){
             ps.setString(1,index);
-            ps.setString(2,"Present");
+            ps.setString(2,attendance);
             int insertedRows =  ps.executeUpdate();
             if(insertedRows > 0){
-                System.out.println("A new user was inserted successfully!");
+                System.out.println("Attendance signed successfully!");
             }
 
         }catch(SQLException e){
             e.printStackTrace();
         }
     }
+
+    public ArrayList<String> GetIndexInStudents(){
+        ArrayList<String> list = new ArrayList<>();
+        String query = "SELECT indexNumber FROM students";
+        try (PreparedStatement ps = connection.prepareStatement(query)){
+            ResultSet rs = ps.executeQuery();
+            while(rs.next()){
+                list.add(rs.getString("indexNumber"));
+            }
+            return list;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+    public ArrayList<String> GetIndexInAttendance(){
+        ArrayList<String> list = new ArrayList<>();
+        String query = "SELECT indexNumber FROM attendance1";
+        try (PreparedStatement ps = connection.prepareStatement(query)){
+            ResultSet rs = ps.executeQuery();
+            while(rs.next()){
+                list.add(rs.getString("indexNumber"));
+            }
+            return list;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
     public String getImage() {
         return image;
     }
@@ -73,5 +102,9 @@ public class AttendanceRepo {
 
     public String getIndex() {
         return index;
+    }
+
+    public void setIndex(String index) {
+        this.index = index;
     }
 }

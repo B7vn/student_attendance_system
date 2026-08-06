@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="550.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.student_attendance_system.controller.SignAttendanceController">
    <children>
       <Button layoutX="475.0" layoutY="107.0" mnemonicParsing="false" onAction="#CheckIndexNo" prefHeight="38.0" prefWidth="86.0" style="-fx-background-radius: 10;" text="Check">
@@ -60,5 +59,6 @@
             <Font size="14.0" />
          </font>
       </Label>
+      <Button layoutX="46.0" layoutY="29.0" mnemonicParsing="false" onAction="#ExitAttendance" style="-fx-background-color: red;" text="Exit" textFill="WHITE" />
    </children>
 </AnchorPane>

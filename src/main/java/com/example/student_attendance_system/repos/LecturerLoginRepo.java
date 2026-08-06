@@ -1,5 +1,6 @@
 package com.example.student_attendance_system.repos;
 
+import com.example.student_attendance_system.models.ActiveLecturer;
 import com.example.student_attendance_system.utilis.DBAccess;
 
 import java.sql.Connection;
@@ -30,7 +31,7 @@ public class LecturerLoginRepo {
     }
     //Check if password and email are the same
     public boolean LoginConfirmation(String staffId, String password){
-        String query = "SELECT pwd FROM lecturers WHERE staffid = ?";
+        String query = "SELECT username,email,pwd FROM lecturers WHERE staffid = ?";
         try(PreparedStatement ps = connection.prepareStatement(query)) {
 
             ps.setString(1, staffId);
@@ -38,6 +39,13 @@ public class LecturerLoginRepo {
             try(ResultSet rs = ps.executeQuery()){
                 if (rs.next()) {
                     String pwd = rs.getString("pwd");
+                    if(password.equals(pwd)){
+                        ActiveLecturer lecturer = ActiveLecturer.getInstance();
+                        lecturer.setUsername(rs.getString("username"));
+                        lecturer.setLecturerId(staffId);
+                        lecturer.setEmail(rs.getString("email"));
+                        lecturer.setPhone("");
+                    }
                     return password.equals(pwd);
                 }
             }

@@ -12,9 +12,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class SignAttendanceController {
-    AttendanceRepo repo;
+    AttendanceRepo repo = new AttendanceRepo();
 
     @FXML
     TextField index_input;
@@ -32,7 +33,6 @@ public class SignAttendanceController {
     ImageView profile_image;
     @FXML
     protected void CheckIndexNo(){
-        repo = new AttendanceRepo();
         String indexNo = index_input.getText();
 
         boolean indexExist = repo.CheckStudent(indexNo);
@@ -53,8 +53,40 @@ public class SignAttendanceController {
     }
     @FXML
     protected void ConfirmAttendance(){
-        repo.ConfirmStudentAttendance("week1");
+        repo.ConfirmStudentAttendance("week1","Present");
         SendAlert("Attendance Sign","Attendance Signed Successfully", Alert.AlertType.INFORMATION);
+    }
+    @FXML
+    protected void ExitAttendance(ActionEvent event){
+        ArrayList<String> array = repo.GetIndexInAttendance();
+        ArrayList<String> array2 = repo.GetIndexInStudents();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Exit");
+        alert.setHeaderText(null);
+        alert.setContentText("Are you sure you wan to exit? Exiting will sign the remainig as absent");
+        alert.showAndWait().ifPresent(response ->
+        {
+            if (response == ButtonType.OK )
+            {
+                for (int i = 0; i < array2.size(); i++) {
+                    repo.setIndex(array2.get(i));
+                    if(array.contains(array2.get(i))){
+                        repo.ConfirmStudentAttendance("week1","Present");
+                    }
+                    else{
+                        repo.ConfirmStudentAttendance("week1","Absent");
+                    }
+                }
+
+
+                try {
+                    Utility.changeToScene(getClass(),event,"/com/example/student_attendance_system/lecturer-landing-view.fxml");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+
     }
 
     public void SendAlert(String Title, String message, Alert.AlertType alertType) {

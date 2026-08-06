@@ -18,15 +18,17 @@ import java.io.IOException;
 
 public class LoginLecturerController {
     @FXML
-    private TextField staffid_input, password_input;
+    private TextField staffId_input;
+    @FXML
+    private PasswordField  password_input;
     @FXML
     private Label error_message;
     @FXML
     private Button loginButton;
     @FXML
     protected void onLoginLecturer(ActionEvent event){
-        ActiveLecturer lecturer = ActiveLecturer.getInstance();
-        String staffId = staffid_input.getText();
+
+        String staffId = staffId_input.getText();
         String password = password_input.getText();
 
         LecturerLoginRepo repo = new LecturerLoginRepo();
@@ -47,14 +49,11 @@ public class LoginLecturerController {
             return;
         }
 
-        lecturer.setUsername("");
-        lecturer.setLecturerId(staffId);
-        lecturer.setEmail("");
-        lecturer.setPhone("");
+
 
         error_message.setText("");
         SendAlert("Login","Logged In Successfully", Alert.AlertType.INFORMATION,event);
-        staffid_input.setText("");
+        staffId_input.setText("");
         password_input.setText("");
 
         //Utility.changeToScene(getClass(),event,"/com/example/student_attendance_system/lecturer-landing-view.fxml");
@@ -74,7 +73,7 @@ public class LoginLecturerController {
                 try {
                     Utility.changeToScene(getClass(),event,"/com/example/student_attendance_system/lecturer-landing-view.fxml");
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
 
             }
