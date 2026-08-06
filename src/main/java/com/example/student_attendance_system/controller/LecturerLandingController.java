@@ -99,7 +99,7 @@ public class LecturerLandingController implements Initializable{
         class_size.setText("Class Size : " + String.valueOf(repo.CheckTableCount("students")));
         average_attendance.setText("Present : " + String.valueOf(present));
         averageneAttendees.setText("Absent : " + String.valueOf(absent));
-
+//PIE CHART
         ObservableList<PieChart.Data> pieData =FXCollections.observableArrayList(
                 new PieChart.Data("Present",present),
                 new PieChart.Data("Absent",absent)
@@ -110,6 +110,7 @@ public class LecturerLandingController implements Initializable{
         attendancePie.setClockwise(true);
         attendancePie.setLabelsVisible(true);
 
+        //TABLE
         ArrayList<String> studentIndex = attendanceRepo.GetIndexInStudents();
         ObservableList<AttendanceTable> completeTableRows = FXCollections.observableArrayList();
         for (int i = 0; i < studentIndex.size(); i++) {
